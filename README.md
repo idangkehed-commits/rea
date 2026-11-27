@@ -132,6 +132,26 @@ Review the setup changes and restart your agent. For one-off CLI commands,
 use `npx rea-agents@latest` followed by the command. With Bun, use
 `bunx rea-agents@latest` in place of `npx rea-agents@latest`.
 
+### Clone from source
+
+If you clone the repository instead of installing the published package,
+include the submodules — a plain clone leaves `third_party/` empty:
+
+```bash
+git clone --recurse-submodules https://github.com/morluto/rea.git
+```
+
+If you already cloned without them, initialize them afterwards:
+
+```bash
+git submodule update --init
+```
+
+The submodules provide the bundled tools behind firmware analysis
+(`binwalk`, `unblob`), Android analysis (`jadx-headless-mcp`), JavaScript
+recovery (`wakaru`), and .NET NativeAOT analysis (`ghidra-nativeaot`); those
+features do not work without them.
+
 ## How REA works
 
 Your agent calls REA through MCP to inspect the target and trace relevant code.
@@ -322,7 +342,7 @@ Report vulnerabilities through [SECURITY.md](SECURITY.md).
 
 ## Star history
 
-🎉 **170,000 GitHub stars — thank you!**
+🎉 **170,000 GitHub stars — thank you!** (bintang repo upstream [morluto/rea](https://github.com/morluto/rea))
 
 Thanks to everyone using REA, reporting bugs, requesting features, testing builds, and contributing fixes.
 

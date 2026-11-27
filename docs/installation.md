@@ -11,6 +11,26 @@ Setup previews configuration changes and asks for approval before applying them.
 | Update or remove REA              | [Maintenance](#diagnose-update-and-remove)                                |
 | Resolve a client-specific problem | [Client configuration](client-configuration.md)                           |
 
+## Clone the repository
+
+If you install REA from a repository clone instead of the published package,
+include the submodules — a plain clone leaves `third_party/` empty:
+
+```bash
+git clone --recurse-submodules https://github.com/morluto/rea.git
+```
+
+If you already cloned without them, initialize them afterwards:
+
+```bash
+git submodule update --init
+```
+
+The submodules provide the bundled tools behind firmware analysis
+(`binwalk`, `unblob`), Android analysis (`jadx-headless-mcp`), JavaScript
+recovery (`wakaru`), and .NET NativeAOT analysis (`ghidra-nativeaot`); those
+features do not work without them.
+
 ## Start setup
 
 ```bash
