@@ -72,3 +72,9 @@ Thumbs.db
 
 # Complete static website output, including generated language editions.
 website/_site/
+
+# Environment & secrets - jangan pernah commit
+.env
+.env.*
+!.env.example
+!.env.sample
